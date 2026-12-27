@@ -16,6 +16,13 @@ def main() -> None:
                   "workplace injury"):
         assert token in LINE, token
     assert LINE[0].isupper() and LINE.endswith(".") and LINE.count(".") == 1
+    # Entry-specific structure: one em dash, ordered excuse beats.
+    assert len(LINE) == 184 and len(LINE.split()) == 32
+    assert LINE.count("\u2014") == 1 and LINE.count(",") == 3
+    assert LINE.startswith("Look, ") and LINE.endswith("not quitting.")
+    assert "sideways gust" in LINE
+    assert LINE.index("hundred drizzles") < LINE.index("bus-stop puddle")
+    assert LINE.index("snapped two of my ribs") < LINE.index("workplace injury")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
