@@ -23,6 +23,7 @@ def main() -> None:
     assert "sideways gust" in LINE
     assert LINE.index("hundred drizzles") < LINE.index("bus-stop puddle")
     assert LINE.index("snapped two of my ribs") < LINE.index("workplace injury")
+    assert LINE.count("-") == 1 and not any(ch.isdigit() for ch in LINE)
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
