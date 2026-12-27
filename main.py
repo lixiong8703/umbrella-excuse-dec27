@@ -1,0 +1,24 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from line import LINE
+
+
+def main() -> None:
+    assert 1 <= len(LINE) <= 200, len(LINE)
+    assert "\n" not in LINE and LINE.strip() == LINE
+    assert "\t" not in LINE and "  " not in LINE
+    assert "\r" not in LINE
+    for token in ("hundred drizzles",
+                  "bus-stop puddle",
+                  "snapped two of my ribs",
+                  "workplace injury"):
+        assert token in LINE, token
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LINE, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
